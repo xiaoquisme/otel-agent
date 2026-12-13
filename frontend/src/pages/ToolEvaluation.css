@@ -1,0 +1,31 @@
+.te { margin-bottom:16px; font-size:13px; color:var(--color-text-secondary); font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.te strong,.te h3,.te b { color:var(--color-text-primary); font-size:14px }
+.te-line { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:10px 0 }
+.te-line > .te-push:first-of-type { margin-left:auto }
+.te button,.te select { background:var(--color-bg-surface); border:1px solid var(--color-border-default); border-radius:6px; color:inherit; font:inherit; padding:7px 10px; cursor:pointer; max-width:100% }
+.te button:hover,.te button[aria-pressed=true],.te .chosen { background:var(--color-accent-blue-muted); color:var(--color-accent-blue) }
+.te button:disabled { opacity:.5; cursor:default }
+.te .te-primary { background:var(--color-accent-blue); color:white; border-color:transparent; font-weight:600 }
+.te .te-primary:hover { color:white; background:var(--color-accent-blue-hover) }
+.te progress { flex:1; accent-color:var(--color-accent-blue) }
+.te-panel,.te-stats { background:var(--color-bg-surface); border-radius:9px; border:1px solid var(--color-border-default); min-width:0 }
+.te-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)) }
+.te-stats > div { padding:14px 18px; border-right:1px solid var(--color-border-muted) }
+.te-stats b { display:block; margin-top:4px; font-size:26px }
+.te .failed,.te [role=alert] { color:var(--color-accent-red) }
+.te .suspect { color:var(--color-accent-yellow) }
+.te .success { color:var(--color-accent-green) }
+.te-split { display:grid; grid-template-columns:1.15fr 1fr; gap:14px; align-items:start }
+.te-panel { padding:14px }
+.te h3 { margin:0 0 12px }
+.te-scroll { overflow:auto; max-height:515px }
+.te table { border-collapse:collapse; width:100%; text-align:right; white-space:nowrap }
+.te th { position:sticky; top:0; background:var(--color-bg-base); font-weight:500 }
+.te td,.te th { padding:9px 7px; border-bottom:1px solid var(--color-border-muted) }
+.te td:first-child,.te th:first-child { text-align:left }
+.te td button { padding:5px 0; border:0; background:transparent; white-space:normal; text-align:left; min-width:80px; max-width:185px; font-family:monospace; font-weight:600 }
+.te td button,.te a { color:var(--color-accent-blue) }
+.te details { border-top:1px solid var(--color-border-muted); margin-top:6px }
+.te summary { cursor:pointer; padding:12px 0; line-height:1.65 }
+.te details .te-line { margin-top:0; padding:10px; background:var(--color-bg-base); border-radius:6px }
+@media(max-width:1100px) { .te-split { grid-template-columns:1fr } .te-scroll { max-height:310px } }

@@ -177,6 +177,27 @@ class DashboardAPI:
             return []
         return self._get_storage().get_all_filtered(search, method, status)
 
+    def tool_evaluation(self):
+        """Stream progress from the owning proxy or a dedicated read-only connection."""
+        import json
+        import sqlite3
+
+        import httpx
+
+        from otel_agent.tool_evaluation import scan
+
+        try:
+            if self._proxy_port is not None:
+                url = f'http://127.0.0.1:{self._proxy_port}/api/tool-evaluation'
+                with httpx.stream('POST', url, timeout=30, trust_env=False) as response:
+                    response.raise_for_status()
+                    yield from response.iter_bytes()
+            else:
+                for event in scan(self.db_path):
+                    yield (json.dumps(event, separators=(',', ':')) + '\n').encode()
+        except (httpx.HTTPError, sqlite3.Error, OSError):
+            yield b'{"type":"error"}\n'
+
     def list_sessions(self, limit: int = 50, offset: int = 0) -> dict:
         """Recent agent sessions, newest activity first.
 
