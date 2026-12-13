@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Query
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from otel_agent.dashboard.api import DashboardAPI
 from otel_agent.sessions import MAX_SESSION_ID_LEN, clean_session_label
@@ -217,6 +217,12 @@ def usage_series(
     except ValueError as exc:
         return JSONResponse({"error": str(exc)}, status_code=400)
     return JSONResponse(result)
+
+
+@router.post('/tool-evaluation')
+def evaluate_tools() -> StreamingResponse:
+    return StreamingResponse(get_api().tool_evaluation(), media_type='application/x-ndjson',
+                             headers={'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no'})
 
 
 @router.get("/sessions")

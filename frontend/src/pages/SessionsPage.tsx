@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { fetchSessions } from '../api/client'
 import type { SessionSummary } from '../api/types'
 import { Badge } from '../components/ui'
+import ToolEvaluation from './ToolEvaluation'
 import { isInferredSession, sessionPath } from '../lib/session'
 
 const PAGE_SIZE = 50
@@ -75,6 +76,8 @@ export default function SessionsPage() {
         One row groups every gateway call that shares a session id. Open a row to see those requests in time order.
         An <strong>inferred</strong> badge means the id came from the conversation root because no session header was sent.
       </p>
+
+      <ToolEvaluation />
 
       {loading && <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>Loading sessions…</p>}
       {error && (
