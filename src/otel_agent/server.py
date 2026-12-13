@@ -95,6 +95,7 @@ def normalize_cache_usage(response: dict | str) -> dict[str, int | None]:
     creation = valid(usage.get("cache_creation_input_tokens"))
     return {"cache_read_tokens": read, "cache_creation_tokens": creation}
 
+from otel_agent.openai_params import apply_chat_param_compat
 from otel_agent.provider_utils import (
     build_upstream_url,
     build_image_upstream_url,
@@ -218,6 +219,8 @@ def create_app(
 
         if needs_conversion:
             upstream_body = openai_to_anthropic_request(upstream_body)
+        else:
+            upstream_body = apply_chat_param_compat(provider, upstream_body)
 
         url = build_upstream_url(provider)
         headers = await build_request_headers(provider)
@@ -273,6 +276,7 @@ def create_app(
 
         if needs_conversion:
             upstream_body = anthropic_to_openai_request(upstream_body)
+            upstream_body = apply_chat_param_compat(provider, upstream_body)
 
         url = build_upstream_url(provider)
         headers = await build_request_headers(provider)
@@ -689,6 +693,7 @@ async def _serve_responses_via_chat(
             status_code=400,
         )
     custom_tool_names = set(translated.pop("custom_tool_names", []))
+    translated = apply_chat_param_compat(provider, translated)
     url = build_upstream_url(provider)
     headers = await build_request_headers(provider)
     start_time = time.monotonic()
